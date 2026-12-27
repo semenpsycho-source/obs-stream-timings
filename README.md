@@ -1,37 +1,84 @@
 # OBS Stream Timings
 
-OBS Studio script that marks stream timings with a hotkey and renames the recording plus the timings file after the stream.
+Скрипт для OBS Studio: по горячей клавише записывает тайминги стрима и после
+остановки записи переименовывает видео и файл таймингов.
 
-## What it does
+Поддерживается только **Python-версия** (`timings.py`). Lua-версия не
+поддерживается и в репозиторий не входит.
 
-- While streaming or recording, press a hotkey to write a timestamp line into a temporary `.txt` file.
-- Each line has the form `HH:MM:SS [Category]`, where the category is the current Twitch game.
-- On recording stop, the script fetches the Twitch game and stream title, then renames both the timings `.txt` and the video file to `Category - Stream title (YYYY-MM-DD)`.
+## Что делает
 
-## Requirements
+- Во время стрима или записи нажмите горячую клавишу — в текстовый файл
+  добавится строка с таймингом.
+- Каждая строка имеет вид `HH:MM:SS [Категория]`, где категория — текущая
+  игра на Twitch.
+- При остановке записи скрипт получает игру и название стрима с Twitch и
+  переименовывает и файл таймингов, и видео в вид
+  `Категория - Название стрима (ГГГГ-ММ-ДД)`.
 
-- OBS Studio 28 or newer.
-- Python scripting support enabled in OBS (OBS ships with Python 3.10 on Windows).
-- A Twitch channel name (optional, used to fetch game/title).
+## Требования
 
-The script uses the public `decapi.me` Twitch wrapper. No API keys are needed.
+- OBS Studio 28 или новее.
+- Поддержка Python-скриптов в OBS (на Windows OBS поставляется с Python 3.10).
+- Никнейм Twitch (необязательно, нужен для получения игры и названия).
 
-## Install
+Скрипт использует публичную обёртку `decapi.me` для Twitch. API-ключи не
+нужны.
 
-1. Download `timings.py` from this repository.
-2. In OBS, go to Tools -> Scripts.
-3. Click the `+` button and select `timings.py`.
-4. Set the "Folder for video and timings" path (must be the same folder OBS writes recordings to).
-5. Enter your Twitch login (latin letters) if you want game/title lookup.
-6. Set the back offset in seconds (default 30).
-7. Assign a hotkey to "Save timing" in OBS Settings -> Hotkeys.
+## Установка
 
-## Notes
+1. Скачайте `timings.py` из этого репозитория.
+2. В OBS откройте Инструменты → Скрипты.
+3. Нажмите кнопку `+` и выберите `timings.py`.
+4. Укажите «Папка для видео и таймингов» (та же папка, куда OBS пишет
+   записи).
+5. Введите ваш никнейм на Twitch (латиницей), если нужен поиск игры и
+   названия.
+6. Укажите сдвиг назад в секундах (по умолчанию 30).
+7. Назначьте горячую клавишу «Сохранить тайминг» в Настройки → Горячие
+   клавиши.
 
-- The hotkey works while streaming or recording.
-- If the Twitch lookup fails, timings are still written with the `Stream` category.
-- File names are capped at 180 characters; duplicates get `(2)`, `(3)`, etc.
+## Настройка
 
-## License
+- `save_dir` — папка для видео и таймингов. Должна совпадать с папкой
+  записи OBS.
+- `twitch_login` — никнейм на Twitch латиницей. Если пусто, категория будет
+  `Stream`.
+- `offset` — сдвиг тайминга назад в секундах (по умолчанию 30).
+
+## Пример
+
+Во время записи нажата горячая клавиша три раза. Файл таймингов:
+
+```
+00:05:12 [Just Chatting]
+00:12:40 [Minecraft]
+00:25:03 [Minecraft]
+```
+
+После остановки записи файлы переименовываются, например:
+
+```
+Just Chatting, Minecraft - Стрим по игре (2026-12-27).txt
+Just Chatting, Minecraft - Стрим по игре (2026-12-27).mp4
+```
+
+## Примечания
+
+- Горячая клавиша работает во время стрима или записи.
+- Если поиск на Twitch не удался, тайминги всё равно записываются с
+  категорией `Stream`.
+- Имена файлов ограничены 180 символами; при совпадении добавляется
+  `(2)`, `(3)` и т.д.
+- Если Twitch-ник не указан, категория всегда `Stream`.
+
+## Предупреждение
+
+- Поддерживается только Python-версия скрипта. Lua-версия не поддерживается
+  и не входит в репозиторий.
+- Скрипт обращается к публичному сервису `decapi.me`. Если сервис недоступен,
+  поиск игры и названия не сработает, но тайминги продолжат записываться.
+
+## Лицензия
 
 MIT
